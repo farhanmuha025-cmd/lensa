@@ -239,7 +239,7 @@ function pad(n){return String(n).padStart(2,'0')}
 var els=[].slice.call(document.querySelectorAll('.rv,.frame,.steps'));
 var tc=document.getElementById('tc'),t0=null;
 function go(e){e.classList.add('in');if(e.classList.contains('frame')&&!t0){t0=Date.now();setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);tc.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)},1000)}}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:.2});els.forEach(function(e){io.observe(e)})}else{els.forEach(go)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px -40px 0px"});els.forEach(function(e){io.observe(e)})}else{els.forEach(go)}
 var o=new Date(2026,11,25,0,0,0),cl=new Date(2027,0,5,23,59,59),now=new Date(),day=864e5,msg;
 if(now<o)msg='Dibuka '+Math.ceil((o-now)/day)+' hari lagi';
 else if(now<=cl){var l=Math.ceil((cl-now)/day);msg=l<=1?'Hari terakhir pendaftaran':'Pendaftaran dibuka, tutup '+l+' hari lagi'}
