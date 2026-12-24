@@ -103,15 +103,17 @@ section.s{padding:120px 0}
 .rules .big{font:400 clamp(30px,3.2vw,40px)/1.05 var(--serif);color:var(--ac);margin:14px 0 14px}
 .rules .st{color:var(--rec);margin-top:14px}
 
-.sample{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-@media(max-width:900px){.sample{grid-template-columns:1fr;gap:32px}}
-.sample p.in{color:var(--mute);max-width:420px;margin:20px 0 0}
-.post{display:block;text-decoration:none;background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:40px;position:relative;transition:border-color .3s,transform .3s}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media(max-width:760px){.posts{grid-template-columns:1fr}}
+.post{display:flex;flex-direction:column;text-decoration:none;background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:28px;position:relative;transition:border-color .3s,transform .3s}
 .post:hover{border-color:var(--ac);transform:translateY(-3px)}
 .post .tag{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;color:var(--mute)}
 .post .tag b{color:var(--ac);font-weight:500}
-.post h3{font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:28px 0}
-.post .by{display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid var(--line)}
+.post h3{font-size:30px;line-height:1.12;margin:24px 0 16px}
+.post p{margin:0 0 28px;color:var(--mute);font-size:16px}
+.posts .post:first-child{grid-column:1/-1}
+.posts .post:first-child h3{font-size:clamp(30px,3.6vw,44px);max-width:24ch}
+.posts .post:first-child p{max-width:65ch}
+.post .by{margin-top:auto;display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid var(--line)}
 .post .by i{width:40px;height:40px;border-radius:50%;background:var(--ac);color:var(--on-ac);display:grid;place-items:center;font:600 14px var(--sans);font-style:normal;flex:none}
 .post .by small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
 .post .go{margin-left:auto;color:var(--ac);font-size:22px;transition:transform .3s}
@@ -138,6 +140,11 @@ footer b{font:400 24px var(--serif);color:var(--fg)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.frame img{clip-path:none;transform:none}.steps::before{transform:none}}
 .frame{aspect-ratio:3/2}@media(max-width:800px){.frame{aspect-ratio:auto}.frame img{height:auto;aspect-ratio:3/2;display:block}.frame figcaption{position:static;padding:14px 16px}.frame::after,.frame .c{display:none}}
+
+.rip{position:fixed;width:180px;height:180px;margin:-90px 0 0 -90px;pointer-events:none;z-index:60}
+.rip i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ac);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 45%,transparent),inset 0 0 24px color-mix(in srgb,var(--ac) 35%,transparent);opacity:0;transform:scale(.05);animation:rip .9s cubic-bezier(.2,.7,.3,1) forwards}
+.rip i:nth-child(2){animation-delay:.14s}.rip i:nth-child(3){animation-delay:.28s}
+@keyframes rip{0%{opacity:.9;transform:scale(.05)}100%{opacity:0;transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -208,14 +215,41 @@ footer b{font:400 24px var(--serif);color:var(--fg)}
 </ul></aside>
 </div></section>
 
-<section class="s" id="contoh" style="border-top:1px solid var(--line)"><div class="wrap sample">
-<div class="rv"><div class="mono eyebrow">Contoh karya</div><h2 style="margin-top:16px">Tulisan anggota, <em>dimuat media</em></h2><p class="in">Salah satu artikel opini anggota Lensa Pers Uniki yang tayang di Kabar Bireuen. Ini gambaran jenis tulisan yang bisa kamu kerjakan setelah bergabung.</p></div>
-<a class="post rv" href="https://kabarbireuen.com/bullying-bukan-kenakalan-biasa-jika-sudah-menghilangkan-nyawa-di-mana-lagi-batas-kemanusiaan/" target="_blank" rel="noopener">
+<section class="s" id="contoh" style="border-top:1px solid var(--line)"><div class="wrap">
+
+<div class="head rv"><div><div class="mono eyebrow">Contoh karya</div><h2 style="margin-top:16px">Tulisan anggota, <em>dimuat media</em></h2></div><p>Lima artikel opini anggota Lensa Pers Uniki yang tayang di Kabar Bireuen. Ini gambaran jenis tulisan yang bisa kamu kerjakan setelah bergabung.</p></div>
+<div class="posts rv">
+<a class="post" href="https://kabarbireuen.com/tantangan-mengatur-uang-saku-sebagai-mahasiswa-rantau-dengan-anggaran-terbatas/" target="_blank" rel="noopener">
+<div class="tag mono"><b>Opini</b><span>Kabar Bireuen · 24 Desember 2026</span></div>
+<h3>Tantangan Mengatur Uang Saku sebagai Mahasiswa Rantau dengan Anggaran Terbatas</h3>
+<p>Mengulas godaan gaya hidup yang menguras uang saku, lalu menawarkan cara praktis: menyusun anggaran, mencatat pengeluaran, memasak sendiri, dan menabung.</p>
+<div class="by"><i aria-hidden="true">DN</i><div><b>Dea Nurul Hasanah</b><small>Mahasiswa Fakultas Ekonomi dan Bisnis / Anggota Lensa Pers UNIKI</small></div><span class="go" aria-hidden="true">→</span></div>
+</a>
+<a class="post" href="https://kabarbireuen.com/jangan-hanya-jadi-konsumen-gen-z-harus-jadi-penggerak-umkm-desa/" target="_blank" rel="noopener">
+<div class="tag mono"><b>Opini</b><span>Kabar Bireuen · 15 Desember 2026</span></div>
+<h3>Jangan Hanya Jadi Konsumen, Gen Z Harus Jadi Penggerak UMKM Desa</h3>
+<p>Mengajak Gen Z ikut menggerakkan UMKM desa lewat promosi digital, perbaikan kemasan, dan berbagi pengalaman usaha.</p>
+<div class="by"><i aria-hidden="true">IR</i><div><b>Ismatur Rahmi</b><small>Mahasiswa Fakultas Hukum / Sekretaris UKM Lensa Pers UNIKI</small></div><span class="go" aria-hidden="true">→</span></div>
+</a>
+<a class="post" href="https://kabarbireuen.com/bullying-bukan-kenakalan-biasa-jika-sudah-menghilangkan-nyawa-di-mana-lagi-batas-kemanusiaan/" target="_blank" rel="noopener">
 <div class="tag mono"><b>Opini</b><span>Kabar Bireuen · 2 Desember 2026</span></div>
 <h3>Bullying Bukan Kenakalan Biasa Jika Sudah Menghilangkan Nyawa, di Mana Lagi Batas Kemanusiaan?</h3>
-<p style="margin:0 0 28px;color:var(--mute);font-size:16px">Penulis menegaskan bahwa perundungan bukan bahan bercanda. Ia menilai pelaku kekerasan yang berujung kematian tidak pantas berlindung di balik alasan masih anak-anak, mengulasnya dari sisi hukum pidana, lalu mengajak lingkungan sekitar berhenti diam.</p>
-<div class="by"><i>IR</i><div><b>Ismatur Rahmi</b><small>Mahasiswa Fakultas Hukum / Sekretaris UKM Lensa Pers UNIKI</small></div><span class="go" aria-hidden="true">→</span></div>
-</a></div></section>
+<p>Penulis menegaskan bahwa perundungan bukan bahan bercanda. Ia menilai pelaku kekerasan yang berujung kematian tidak pantas berlindung di balik alasan masih anak-anak, mengulasnya dari sisi hukum pidana, lalu mengajak lingkungan sekitar berhenti diam.</p>
+<div class="by"><i aria-hidden="true">IR</i><div><b>Ismatur Rahmi</b><small>Mahasiswa Fakultas Hukum / Sekretaris UKM Lensa Pers UNIKI</small></div><span class="go" aria-hidden="true">→</span></div>
+</a>
+<a class="post" href="https://kabarbireuen.com/bukan-sekadar-menulis-saatnya-mahasiswa-jadi-penjaga-kebenaran-di-era-digital/" target="_blank" rel="noopener">
+<div class="tag mono"><b>Opini</b><span>Kabar Bireuen · 10 September 2026</span></div>
+<h3>Bukan Sekadar Menulis: Saatnya Mahasiswa Jadi Penjaga Kebenaran di Era Digital</h3>
+<p>Mendorong mahasiswa memeriksa informasi sebelum membagikannya dan memakai pers mahasiswa sebagai ruang berpikir kritis.</p>
+<div class="by"><i aria-hidden="true">IR</i><div><b>Ismatur Rahmi</b><small>Sekretaris UKM Lensa Pers UNIKI</small></div><span class="go" aria-hidden="true">→</span></div>
+</a>
+<a class="post" href="https://kabarbireuen.com/peran-generasi-muda-dalam-mengenalkan-dan-melestarikan-peninggalan-tradisional/" target="_blank" rel="noopener">
+<div class="tag mono"><b>Opini</b><span>Kabar Bireuen · 8 September 2026</span></div>
+<h3>Peran Generasi Muda dalam Mengenalkan dan Melestarikan Peninggalan Tradisional</h3>
+<p>Bercerita tentang Festival Permainan Tradisional di Desa Balee Panah sebagai cara generasi muda merawat budaya.</p>
+<div class="by"><i aria-hidden="true">IR</i><div><b>Ismatur Rahmi</b><small>Ketua HMPH UNIKI</small></div><span class="go" aria-hidden="true">→</span></div>
+</a>
+</div></div></section>
 
 <section class="s" id="ketentuan" style="border-top:1px solid var(--line)"><div class="wrap">
 <div class="head rv"><div><div class="mono eyebrow">Ketentuan</div><h2>Catat sebelum <em>mendaftar</em></h2></div></div>
@@ -246,6 +280,19 @@ if(now<o)msg='Dibuka '+Math.ceil((o-now)/day)+' hari lagi';
 else if(now<=cl){var l=Math.ceil((cl-now)/day);msg=l<=1?'Hari terakhir pendaftaran':'Pendaftaran dibuka, tutup '+l+' hari lagi'}
 else msg='Pendaftaran sudah ditutup';
 [].slice.call(document.querySelectorAll('.status')).forEach(function(e){e.textContent=msg});
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var x0,y0;
+addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY},{passive:true});
+addEventListener('pointerup',function(e){
+if(e.button>0||Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)return;
+var r=document.createElement('div');r.className='rip';r.setAttribute('aria-hidden','true');r.innerHTML='<i></i><i></i><i></i>';
+r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+if(e.target.closest&&e.target.closest('.final,.btn.p'))r.style.setProperty('--ac','#fff');
+document.body.appendChild(r);setTimeout(function(){r.remove()},1300)},{passive:true});
 })();
 </script>
 </body>
